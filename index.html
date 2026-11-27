@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f0a" />
+  <meta name="description" content="Extract embedded JavaScript / Frida-like strings from .so and other binaries" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <title>Frida Bridge Extractor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">>_ frida_extractor_</div>
+      <button id="installBtn" class="btn ghost" hidden>install</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <p class="hint">
+          Drop a <code>.so</code>, <code>.dll</code>, <code>.bin</code> or any binary.
+          The tool scans for long strings that look like JavaScript / Frida code and lets you save them as <code>.js</code>.
+        </p>
+        <div id="drop" class="drop">
+          <div>📁 Drop binary here or tap to choose</div>
+          <input type="file" id="fileInput" />
+        </div>
+        <div id="fileInfo" class="file-info hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <label>Min string length</label>
+          <input type="number" id="minLen" value="40" min="16" max="500" />
+        </div>
+        <div class="row">
+          <label>
+            <input type="checkbox" id="fridaOnly" checked />
+            Prefer Frida-related only
+          </label>
+        </div>
+        <button id="scanBtn" class="btn neon full" disabled>Scan for JS / Frida strings</button>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section id="results" class="card hidden">
+        <div class="results-head">
+          <span id="resultCount">0 candidates</span>
+          <button id="downloadAllBtn" class="btn ghost">Download all as .js</button>
+        </div>
+        <div id="list" class="list"></div>
+      </section>
+
+      <section id="aiSection" class="card hidden">
+        <div class="results-head"><span>// AI refine (Groq)</span></div>
+        <p class="hint">Sends the top candidates to Groq so it can pick the real Frida/JS bridge and format it cleanly.</p>
+        <label class="row" style="display:block;margin-bottom:0.4rem">Groq API Key</label>
+        <input type="password" id="groqKey" class="input" placeholder="gsk_..." style="width:100%;margin-bottom:0.6rem;background:#060906;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:0.5rem;font-family:inherit" />
+        <button id="aiBtn" class="btn neon full">Refine with Groq → clean .js</button>
+        <div id="aiStatus" class="status"></div>
+        <pre id="aiOut" class="code hidden" style="margin-top:0.7rem;background:#040604;border:1px solid var(--border);border-radius:8px;padding:0.7rem;font-size:0.72rem;max-height:280px;overflow:auto;white-space:pre-wrap"></pre>
+        <button id="aiDownloadBtn" class="btn ghost full hidden" style="margin-top:0.5rem">Download refined .js</button>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
